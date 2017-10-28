@@ -21,7 +21,6 @@
 		</div>
 		<script type="text/javascript">
 			//模拟边界运动+重力加速度运动
-			//模拟运动实际上就是控制单位时间内的位置的增减和方向，数字化现实
 			var oDiv=document.getElementById('box');
 			var speedx=2;
 			var speedy=2;
