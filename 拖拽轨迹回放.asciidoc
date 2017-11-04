@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title></title>
+		<style>
+		#box{
+		 width: 80px;
+		 height:80px;
+		 background: red;
+		 position: absolute;
+		}
+		</style>
+	</head>
+	<body>
+	 <div id='box'>
+	 	
+	 </div>
+	 <script type="text/javascript">
+	   var oBox=document.getElementById('box');
+	   var shortx=null;
+	   var shorty=null;
+	   var arr=[];
+	   oBox.onmousedown=function(ev){
+	     var ev=ev||window.event;
+	     shortx=ev.offsetX;
+	     shorty=ev.offsetY;
+	     arr.push({x:oBox.offsetLeft,y:oBox.offsetTop})
+	     document.onmousemove=function(ev){
+	        var ev=ev||window.event;
+	        var ox=ev.clientX-shortx;
+	        var oy=ev.clientY-shorty;
+	       oBox.style.left=ox+'px';
+	       oBox.style.top=oy+'px';
+	        arr.push({x:ox,y:oy})
+	           var cDiv=document.createElement('div');
+		       cDiv.style.cssText='width:5px;height:5px;background:red;position:absolute;';
+		       cDiv.style.left=ox+'px';
+		       cDiv.style.top=oy+'px';
+		       document.body.appendChild(cDiv);
+	  
+	     }
+	     document.onmouseup=function(){
+	        document.onmousemove=null;
+	        document.onmouseup=null;
+	        var timer=setInterval(function(){
+	        if(arr.length<=0){
+	         clearInterval(timer);
+	        }
+	            var obj=arr.pop();||利用数组的pop方法将轨迹从数组后面一个个取出来
+		        oBox.style.left=obj.x+'px';
+		        oBox.style.top=obj.y+'px';
+	        },30)
+	     }
+	   }
+	 </script>
+	</body>
+</html>
