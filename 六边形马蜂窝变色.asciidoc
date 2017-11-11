@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title></title>
+		<style type="text/css">
+		.shang{
+			width:690px;
+			height:200px;
+		}
+		#te{
+			position: relative;
+			left:84px;
+			top:-60px;
+		} 
+		#te2{
+			position: relative;
+			left:0px;
+			top:-120px;
+		}
+		.shang .div{
+			float: left;
+			margin-right:8px;
+			text-align: center;
+			font:800 28px/50px '';
+		}
+		.div .t{
+			width:0px;
+			height:0px;
+			border-bottom:60px solid #FF9999;
+			border-left:80px solid transparent;
+			border-right:80px solid transparent;
+		}
+		.div .c{
+			width:160px;
+			height:70px;
+			background:#FF9999;
+		}
+		.div .b{
+				width: 0px;
+				height: 0px;
+				border-top: 60px solid #FF9999;
+				border-left: 80px solid transparent;
+				border-right: 80px solid transparent;
+			}
+			.box{
+				width:80px;
+				height:80px;
+				text-align:center;
+				font: 14px/80px '';
+				background: #f0ce8b;
+				color: #000000;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="fu">
+			<div class="shang">
+				<div class="div">
+					<div class="t"></div>
+					<div class="c">红色</div>
+					<div class="b"></div>
+				</div>
+				<div class="div">
+					<div class="t"></div>
+					<div class="c">橙色</div>
+					<div class="b"></div>
+				</div>
+				<div class="div">
+					<div class="t"></div>
+					<div class="c">黄色</div>
+					<div class="b"></div>
+				</div>
+				<div class="div">
+					<div class="t"></div>
+					<div class="c">绿色</div>
+					<div class="b"></div>
+				</div>
+			</div>
+		
+			<div class="shang" id="te">
+				<div class="div">
+					<div class="t"></div>
+					<div class="c">青色</div>
+					<div class="b"></div>
+				</div>
+				<div class="div">
+					<div class="t"></div>
+					<div class="c">蓝色</div>
+					<div class="b"></div>
+				</div>
+				<div class="div">
+					<div class="t"></div>
+					<div class="c">紫色</div>
+					<div class="b"></div>
+				</div>
+			</div>
+		
+			<div class="shang" id='te2'>
+				<div class="div">
+					<div class="t"></div>
+					<div class="c">黑色</div>
+					<div class="b"></div>
+				</div>
+				<div class="div">
+					<div class="t"></div>
+					<div class="c">白色</div>
+					<div class="b"></div>
+				</div>
+				<div class="div">
+					<div class="t"></div>
+					<div class="c">灰色</div>
+					<div class="b"></div>
+				</div>
+				<div class="div">
+					<div class="t"></div>
+					<div class="c">自定义</div>
+					<div class="b"></div>
+				</div>
+			</div>
+		</div>
+	
+		<div id="box">
+		      自定义颜色
+		</div>
+		<script type="text/javascript">
+			var oBox=document.getElementsByClassName('div');
+			var arr=['red','orange','yellow','green','#27CDF5','blue','purple','black','snow','gray']
+			function num(){
+				return parseInt(Math.random()*255);
+			}
+			for(var i=0;i<oBox.length;i++){
+				oBox[i].index=i;
+				oBox[i].onclick=function(){
+					for(var i=0;i<oBox.length;i++){
+						oBox[i].style.color='#000';
+					}
+					this.style.color="#fff";
+					document.body.style.background=arr[this.index];
+					if(this.index==oBox.length-1){
+						document.body.style.background='rgb('+num()+','+num()+','+num()+')'
+					}
+				}
+			}
+		</script>
+	</body>
+</html>
