@@ -1,0 +1,51 @@
+//给定一个长度为52的数组，其值为0-51，如何将这个数组随机等分成4个子数组
+
+	//方法一：先将数组打乱再均分个数
+			var arr=[];
+			var arr1=[];
+			var arr2=[];
+			var arr3=[];
+			var arr4=[];
+			var num=0;
+			for(var i=0;i<=51;i++){
+				arr.push(i);
+			}
+			arr.sort(function(a,b){
+				return Math.random()>.5?(a-b):(b-a);
+			})
+			console.log(arr);
+			for(var i=0;i<=51;i++){
+				if(i<13){
+				 arr1.push(arr[i])
+				}else if(i<26){
+					arr2.push(arr[i]);
+				}else if(i<39){
+					arr3.push(arr[i]);
+				}else{
+					arr4.push(arr[i]);
+				}
+				
+			}
+			console.log(arr1);
+			console.log(arr2);
+			console.log(arr3);
+			console.log(arr4);
+			
+			
+			
+         //方法二：每次遍历分别给数组赋一个值
+			var arr=[];
+			var arr1=[];
+			var arr2=[];
+			var arr3=[];
+			var arr4=[];
+			for(var i=0;i<=51;i++){
+				arr.push(i);
+			}
+			for(var i=0;i<arr.length/4;i++){
+				var randomIndex=Math.round(Math.random()*arr.length);
+				arr1.push(arr[randomIndex]);
+				arr2.push(arr[randomIndex]);
+				arr3.push(arr[randomIndex]);
+				arr4.push(arr[randomIndex]);
+			}
