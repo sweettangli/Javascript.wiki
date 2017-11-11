@@ -119,10 +119,7 @@
 				</div>
 			</div>
 		</div>
-	
-		<div id="box">
-		      自定义颜色
-		</div>
+
 		<script type="text/javascript">
 			var oBox=document.getElementsByClassName('div');
 			var arr=['red','orange','yellow','green','#27CDF5','blue','purple','black','snow','gray']
