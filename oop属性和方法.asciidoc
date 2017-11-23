@@ -1,0 +1,25 @@
+<script type="text/javascript">
+		  function Tang(name,age){
+		   	 console.log('构造函数');
+		   	 this.name=name;
+		   	 this.age=age;
+		   	 
+		   }
+		  	Tang.prototype.eat=function(){
+		  		console.log('构造函数原型下的方法')
+		  	}
+		   var tang=new Tang('tangli',18);
+		   console.log(tang.constructor);//输出实例对象的构造函数Tang(){console.log('构造函数');}
+		   
+		   console.log(tang instanceof Tang);//true判断一个对象是否是构造函数的实例；
+		   
+		   console.log(Tang.prototype.isPrototypeOf(tang));//true判断该实例对象是否指向构造函数的原型;
+		   
+			console.log(Tang.hasOwnProperty('name'));//true判断该属性是否是实例对象自身下面的属性；
+			
+			console.log('eat' in tang);//true 判断属性是否是对象下面的（包括原型链下面的）
+			
+			console.log(Object.prototype.toString.call('123').slice(8,-1).toLowerCase());//string
+			  
+			  
+		</script>
