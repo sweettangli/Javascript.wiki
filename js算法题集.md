@@ -1,4 +1,5 @@
 //1.封装一个给数组去重排序的方法,调用方法把运行的结果alert出来必须与题干要求的命名和数组完全相同。
+
             function supersort(arr){
 			 return	Array.from(new Set(arr)).sort(function(a,b){
 					return a-b;
@@ -19,7 +20,6 @@
 
 
 //3.利用代码分别写出es6和es5 子类继承父类的方法。
-
 
 
 //4.写一个方法实现在不使用临时变量的情况下交换两个数字
